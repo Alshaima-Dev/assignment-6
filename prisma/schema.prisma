@@ -1,0 +1,27 @@
+// Prisma schema for the Library Book Management API (Assignment 6).
+// The connection URL lives in prisma.config.ts (read from DATABASE_URL).
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// A book in the library catalogue. Field names and types match the
+/// Assignment 4 API: id (number), title, author, genre (string), available (boolean).
+model Book {
+  /// Sequential positive ID assigned by PostgreSQL. IDs are never reused.
+  id        Int     @id @default(autoincrement())
+  /// Trimmed, non-empty text (enforced by Zod and by a CHECK constraint).
+  title     String
+  author    String
+  genre     String
+  available Boolean
+
+  @@map("books")
+}
